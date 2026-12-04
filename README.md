@@ -1,157 +1,160 @@
 # STM32F205 FPGA Voltage Glitcher (RDP1 & RDP2 Fault Injection)
 
-[![Technique](https://img.shields.io/badge/Fault%20Injection-Voltage%20Glitch-critical.svg)](#two-stage-rdp2--rdp1-bypass-workflow)
-[![Clock Step](https://img.shields.io/badge/FPGA%20Step-7.8125%20ns%20(1%20Cycle%20%40%20128%20MHz)-blueviolet.svg)](#1-crowbar-voltage-glitch-78125-ns-clock-step--vcore-waveform)
-[![Protection Bypass](https://img.shields.io/badge/Target%20Bypass-RDP1%20%26%20RDP2-success.svg)](#two-stage-rdp2--rdp1-bypass-workflow)
-[![FPGA](https://img.shields.io/badge/FPGA-Papilio%20Pro%20(Spartan--6%20LX9)-red.svg)](#fpga-gateware-architecture-mainv)
-[![Target](https://img.shields.io/badge/MCU-STM32F205%20(QFP64)-blue.svg)](#system-architecture--wiring-schematic)
-[![YouTube Demo](https://img.shields.io/badge/YouTube-Hardware%20Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/nCOxKqDhmdc)
+[![Technique](https://img.shields.io/badge/Technique-Voltage%20Glitch%20Fault%20Injection-critical.svg)](#two-stage-rdp2--rdp1-bypass-workflow)
+[![Clock](https://img.shields.io/badge/Clock-128%20MHz%20(7.8125%20ns)-blueviolet.svg)](#fpga-gateware-architecture-mainv)
+[![FPGA](https://img.shields.io/badge/FPGA-Papilio%20Pro%20(Spartan--6%20LX9)-ff69b4.svg)](#fpga-gateware-architecture-mainv)
+[![Target](https://img.shields.io/badge/Target-STM32F205%20(LQFP64)-blue.svg)](#system-architecture--wiring-schematic)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/nCOxKqDhmdc)
 
-A high-precision **Voltage Glitch** hardware platform a physical **Fault Injection** technique built around the **Papilio Pro (Xilinx Spartan-6 LX9 FPGA)** and targeting **STM32F205** microcontrollers (*Trezor One* architecture / **QFP64** package).
+A hardware platform for voltage glitch fault injection, built around the **Papilio Pro (Xilinx Spartan-6 LX9 FPGA)** and an **STM32F205** target in an **LQFP64** package. The project studies readout protection on hardware based on the **Trezor One** architecture.
 
-Unlike baseline setups limited to **Readout Protection Level 1 (RDP1)**, this architecture is upgraded to bypass **both RDP Level 2 (RDP2) and RDP Level 1 (RDP1)**. Inside the top-level Verilog design (`main.v`), the Spartan-6 DCM/PLL synthesizes a **128 MHz** clock (`7.8125 ns` per single FPGA clock cycle) to drive a deterministic crowbar trigger state machine alongside hardware accelerated **Custom SWD Master** and **Custom UART** cores eliminating host USB latency during debug verification and protected memory extraction.
+The project describes an FPGA design for target power control, pulse generation, and SWD and UART communication. Its stated clock frequency is **128 MHz**, corresponding to a nominal clock period of **7.8125 ns**. The duration of a voltage transient at the target is a separate quantity measured on the oscilloscope.
 
 ---
 
 ## Video Demonstration
 
-Watch the complete hardware fault injection demonstration covering **RDP2 downgrade**, **RDP1 / System Memory bypass**, encrypted flash extraction, and PIN recovery on YouTube:
+The project video presents the hardware setup and the author's reported results for the RDP2 and RDP1 experiments, flash extraction, and offline PIN recovery.
 
-- **YouTube Demo:** https://youtu.be/nCOxKqDhmdc
+[![Watch the hardware demonstration on YouTube](https://img.youtube.com/vi/nCOxKqDhmdc/hqdefault.jpg)](https://youtu.be/nCOxKqDhmdc)
+
+- [Watch the hardware demonstration on YouTube](https://youtu.be/nCOxKqDhmdc)
 
 ---
 
 ## Two-Stage RDP2 & RDP1 Bypass Workflow
 
-1. **Stage 1 — RDP Level 2 (RDP2) to RDP Level 1 (RDP1) Downgrade**:
-   - Under **RDP2**, the JTAG/SWD debug interface is permanently disabled and booting from System Memory is locked out.
-   - The `main.v` trigger state machine on the Spartan-6 FPGA injects a timed crowbar voltage glitch (stepped in exact `7.8125 ns` FPGA clock cycles) on `VCORE` (`VCOR1`) during the STM32 Boot ROM option-byte loading window, corrupting the RDP2 latch so the device falls back to **RDP1** and re-enables SWD access.
-   - Immediately after each glitch pulse, the FPGA's **Custom SWD Core** (`SCLK` & `SWDIO`) polls the target to verify debug port reactivation in microseconds.
-2. **Stage 2 — RDP Level 1 (RDP1) & System Memory (`AN3155`) Bypass**:
-   - Once downgraded to **RDP1** with `BOOT0 = 1`, the target enters the internal System Memory bootloader.
-   - A second precision crowbar glitch is triggered during the bootloader's *Read Memory* protection check, bypassing readout restrictions and streaming protected Flash sectors (`EDEK`, `ESAK`, `PVC`), `OTP-fuse` values, and `Chip ID` over the **Custom FPGA UART Core** (`115200` baud, even parity).
-3. **Stage 3 — Offline Key Derivation & PIN Recovery**:
-   - The extracted hardware dump is processed offline using `PBKDF2` key derivation and `ChaCha20Poly1305` decryption to recover the device PIN.
+1. **Stage 1 — RDP2 behavior.** The first experiment examines whether the target's debug interface responds during a test run. A decoded target response provides evidence of debug communication for that run. A persistent change to the stored protection setting is a separate claim.
+2. **Stage 2 — RDP1 and the System Memory bootloader.** The second experiment examines readout behavior through the STM32 System Memory bootloader. ST documents its USART protocol in `AN3155`. A record of the returned data is needed to establish what the target actually disclosed.
+3. **Post-processing — Offline analysis and PIN recovery.** The project describes offline processing of captured data using `PBKDF2` and `ChaCha20-Poly1305`. This takes place after data collection. The reported recovery result applies to the device and firmware used in the demonstration.
 
 ---
 
 ## FPGA Gateware Architecture (`main.v`)
 
-The top-level Verilog module (`main.v`) on the **Papilio Pro (Xilinx Spartan-6 LX9)** coordinates clock synthesis, target power-cycling, nanosecond crowbar pulse generation, and zero-latency protocol verification in parallel hardware logic:
+The project identifies `main.v` as the top-level Verilog module for the Papilio Pro. The following table summarizes the functions described for the design.
 
-- **Clock Management (`32 MHz` -> `128 MHz`)**: Multiplies the onboard `32 MHz` oscillator (`4x`) via the Spartan-6 DCM/PLL to generate the primary `128 MHz` state-machine clock (`7.8125 ns` period).
-- **Glitch Trigger & Offset State Machine (`P119` / `SIG1`)**: Counts exact `128 MHz` clock cycles from target boot/UART trigger events before asserting the `GLITCH` gate signal (`P119`) and external oscilloscope sync trigger (`P117` / `SIG1`). Each increment in offset or pulse width corresponds to **1 synchronous FPGA clock cycle (`7.8125 ns`)**.
-- **Automated Power-Cycle Controller (`P120`)**: Controls `IC1` (`MAX4684/MAX4685`) to execute deterministic hard resets between unsuccessful fault-injection attempts.
-- **Custom SWD Master Core (`P98`, `P99`, `P100`)**: Bit-accurate hardware serializer/deserializer driving `SCLK` and `SWDIO` to read the target `DPIDR` / debug status immediately after an RDP2 glitch attempt.
-- **Custom UART Transceiver & Sniffer (`P133`, `P134`, `P127`, `P131`)**: Sends `AN3155` bootloader commands (`115200` baud, 8E1) and captures memory dump frames directly in FPGA logic without host OS scheduling jitter.
+| Function | Description |
+| :--- | :--- |
+| **Clock management** | The project describes a nominal `128 MHz` internal clock derived from the board's `32 MHz` oscillator. The clock-generation configuration determines the primitive and multiplication ratio used by a particular build. |
+| **Pulse generation** | FPGA logic controls the digital pulse output. The physical waveform at the target also depends on the carrier board, switching components, target load, and measurement setup. |
+| **Power control** | A control output operates the carrier board's target power switch. |
+| **SWD interface** | The design describes logic for Serial Wire Debug communication. Decoding a transaction identifies the request and any response from the target. |
+| **UART interface** | The design describes serial communication with the target. Baud rate, parity, and the division of work between the FPGA and host are properties of the implementation. |
 
 ---
 
 ## System Architecture & Wiring Schematic
 
-![Papilio Pro Spartan-6 STM32F205 Voltage Glitch Wiring Schematic](https://hexchiper.com/images/image.png)
+![Papilio Pro Spartan-6 and STM32F205 carrier board wiring schematic](https://hexchiper.com/images/image.png)
+
+*Papilio Pro Spartan-6 and STM32F205 carrier board wiring schematic*
 
 ### Key Hardware Components
-1. **Papilio Pro (Xilinx Spartan-6 LX9 FPGA)**: Executes `main.v` at `128 MHz` (`7.8125 ns` cycle step) to control glitch timing (`P119`), target power cycling (`P120`), Custom SWD (`P98`–`P100`), and Custom UART (`P127`, `P131`, `P133`, `P134`).
-2. **Dual MAX4684 / MAX4685 High-Speed Analog Switches**:
-   - **IC1 (Power Switching)**: Switches the main `5V` / `3.3V` target supply rail for automated hard power-cycles.
-   - **IC2 (Crowbar Voltage Glitching)**: Momentarily shorts the target core voltage rail (`VCOR1 / VCOR2` on **Pin 31**) to `GND` when gated by `P119` to induce a sharp core voltage drop.
-3. **Socket QFP64-0.5-REV1 & Trezor Target Interface**: Test fixture for the STM32F205 (`50.0mm × 57.0mm` outer footprint, `45.72mm × 53.34mm` inner socket) paired with pogo-pin pads and an R2K USB interface for Trezor hardware testing.
-4. **Safety Switch (`Sefty Switch`)**: Physical toggle switch isolating `GLITCH OUT` from `VCOR1` to protect the STM32 core during normal operation or firmware flashing.
-5. **USB-to-TTL & Serial Monitor**: Connects target `TX` (`Pin 43`) and `RX` (`Pin 42`) to a host terminal while allowing non-intrusive traffic monitoring by the FPGA.
+
+1. **Papilio Pro (Xilinx Spartan-6 LX9 FPGA).** Hosts the gateware and connects to the carrier board through the Papilio wing headers.
+2. **MAX4684 / MAX4685 analog switches.** The project identifies `IC1` as the target power switch and `IC2` as the switching element for the pulse circuit.
+3. **`QFP64-0.5-REV1` socket and Trezor target interface.** The carrier provides a socket for the packaged MCU and a separate interface for board-level testing.
+4. **Safety Switch.** A physical switch isolates the pulse circuit from the target during handling and normal operation.
+5. **USB-to-TTL interface.** Provides a host-side connection for observing serial traffic.
+
+> **Supply Voltage Note:** The carrier drawing includes `+5V` and `+3V3` labels. The STM32F205 `VDD` operating range extends to **3.6 V**. A `+5V` marking on the carrier must not be interpreted as permission to apply 5 V directly to the MCU supply. See the [STM32F205 datasheet](https://www.st.com/resource/en/datasheet/stm32f205rg.pdf).
 
 ---
 
-## Pinout Mapping (`main.v` / Papilio Pro -> Target QFP64)
+## Pinout Mapping
 
-| Signal / Function | Papilio Pro Pin (Spartan-6) | Target Pin (QFP64) | Technical Description |
-| :--- | :---: | :---: | :--- |
-| **GLITCH Trigger** | `P119` | `Pin 31` (`VCOR1`) | Crowbar gate pulse (`7.8125 ns` / cycle @ `128 MHz`) to `IC2` via *Safety Switch* |
-| **POWER Control** | `P120` | `Pin 64` (`PWR 3.3V`) | Automated target supply power-cycling via `IC1` (`3.3V` / `5V`) |
-| **SCLK / SWCLK (Custom SWD)** | `P99` / `P100` | `Pin 49` (`SWCLK`) | Serial Wire Debug clock driven by FPGA SWD core |
-| **SWDIO (Custom SWD)** | `P98` | `Pin 46` (`SWDIO`) | Bidirectional Serial Wire Debug data line |
-| **UART TX (FPGA -> Target)** | `P134` | `Pin 42` (`RX`) | Bootloader command transmission from FPGA UART core to STM32 |
-| **UART RX (Target -> FPGA)** | `P133` | `Pin 43` (`TX`) | Protected memory dump reception from STM32 to FPGA |
-| **TX / RX Monitor** | `P127`, `P131` | `Pin 43`, `Pin 42` | Real-time serial traffic sniffing across target & USB-TTL |
-| **Ground Reference** | `GND` | `Pin 12` (`GND`) | Common system ground plane |
-| **Button 1 & Button 2** | `P114`, `P116` | — | Manual control pushbuttons (`3.3V` pull-up) |
-| **Status LEDs & Sync** | `P93`, `P117`, `P118` | — | Status indicators (`LED 1`, `LED 2 / SIG1` scope trigger, `LED 3`) |
+The design uses three naming systems. A signal name in `main.v`, a Papilio package pin, and a target socket pin each identify a different point in the circuit.
+
+| Item | Reference |
+| :--- | :--- |
+| **FPGA signal name and direction** | Top-level Verilog port declaration and assignments |
+| **Papilio Pro package pin** | FPGA constraints file (`.ucf`) for the build |
+| **Carrier header, switch, and test-point labels** | Carrier schematic and PCB silkscreen |
+| **STM32F205 pin number and electrical function** | `LQFP64` pinout in the STM32F205 datasheet |
+
+*The numeric FPGA-to-target mapping for this revision still requires verification against the constraints file and carrier schematic.*
 
 ---
 
 ## Operating Modes & Jumper Configuration (`BOOT0`)
 
-Verify the `BOOT0` jumper position and **Safety Switch** state before powering on the hardware:
+| Operating mode | Carrier configuration |
+| :--- | :--- |
+| **Normal operation** | Isolate the pulse circuit with the Safety Switch and use the target's normal firmware boot configuration. |
+| **Measurement** | Record the boot configuration and Safety Switch position used for the capture so the waveform can be associated with the correct board state. |
 
-| Operating Mode | `BOOT0` Jumper | *Safety Switch* State | System Behavior |
-| :--- | :---: | :---: | :--- |
-| **GLITCH MODE** | `BOOT0 = 1` | **ON (`I`)** | Target boots into *System Memory (Bootloader)*; the `VCOR1` crowbar path is active for FPGA fault injection. |
-| **NORMAL MODE** | `BOOT0 = 0` | **OFF (`O`)** | Target executes main user firmware (connected to **R2K USB**); the glitch path is physically disconnected. |
-
-> **Hardware Safety Warning:** Always keep the **Safety Switch** in the **OFF (`O`)** position when inserting/removing the target chip in the `QFP64-0.5-REV1` socket or when operating in `NORMAL MODE`.
+Power down the carrier and isolate the pulse circuit before inserting or removing the MCU from the `QFP64` socket. The boot source depends on the target's boot configuration and protection state.
 
 ---
 
 ## Custom Carrier PCB (`BITCOIN TREZOR` Shield)
 
-![Custom Carrier PCB Layout](https://hexchiper.com/images/gallery/gallery-05.jpg)
+![Custom carrier PCB layout](https://hexchiper.com/images/gallery/gallery-05.jpg)
 
-To minimize parasitic inductance and preserve fast crowbar switching edges, the analog switches and target interfaces are integrated onto a **Custom Carrier PCB** that stacks directly onto the Papilio Pro Spartan-6 wing headers:
+*Custom carrier PCB layout*
 
-- **Top Control & Power Section**: Houses `BTN1`, `BTN2`, status indicators (`LED1`–`LED3`), oscilloscope trigger test point `SIG1`, power selector switches `SWITCH 1` & `SWITCH 2` (`+5V` / `+3V3` / `pwr`), and the `USB TTL` header.
-- **High-Speed Switching Block (`IC1` & `IC2 vcor`)**: Low-impedance traces route both MAX4684/MAX4685 switches directly to the `safety` toggle switch, `glicth sig` test point, and `boot-0` jumper.
-- **Target Interface (`TREZOR` & `QFP64`)**: Provides dedicated pogo-pin pads for **TREZOR** hardware alongside a breakout footprint for QFP64 targets.
+The custom carrier stacks onto the Papilio Pro wing headers and brings the target fixture, switching components, and measurement points onto one board.
+
+- **Control and power section.** Includes `BTN1`, `BTN2`, status indicators `LED1`–`LED3`, the `SIG1` test point, power selectors, and the `USB TTL` header.
+- **Switching section.** Contains the analog switches, Safety Switch, and pulse-circuit test point.
+- **Target interface.** Provides a `QFP64` footprint and dedicated contact pads for the Trezor fixture.
 
 ---
 
 ## Oscilloscope Signal Analysis (RIGOL)
 
-### 1. Crowbar Voltage Glitch (`7.8125 ns` Clock Step) & `VCORE` Waveform
+### 1. Crowbar Voltage Glitch and `VCORE` Waveform
 
-![Crowbar Voltage Glitch Waveform on Rigol Oscilloscope](https://hexchiper.com/images/gallery/gallery-01.jpg)
+![Voltage transient captured on a Rigol oscilloscope](https://hexchiper.com/images/gallery/gallery-01.jpg)
 
-The glitch pulse generator inside `main.v` (**Papilio Pro / Xilinx Spartan-6 LX9**) runs at **128 MHz** (synthesized via the Spartan-6 DCM/PLL from the onboard `32 MHz` crystal), giving a single-cycle timing resolution of:
+*Voltage transient captured on a Rigol oscilloscope*
+
+At the stated FPGA clock frequency, the nominal clock period is
 
 $$
-T_{\mathrm{step}} = \frac{1}{128\,\mathrm{MHz}} = 7.8125\,\mathrm{ns}
+T_{mathrm{clk}} = rac{1}{128,mathrm{MHz}} = 7.8125,mathrm{ns}
 $$
 
-- **FPGA Clock Step (`P119` — `7.8125 ns` / 1 clock cycle @ `128 MHz`)**: At `128 MHz`, one synchronous FPGA clock cycle (`7.8125 ns`) is the finest timing step of the Verilog trigger state machine—allowing both trigger delay offset and gate pulse duration on `P119` to be incremented in exact `7.8125 ns` steps.
-- **Analog Crowbar Response (`IC2` — `MAX4684/MAX4685`)**: The `7.8125 ns`-stepped digital gate signal momentarily closes the low-$R_{\mathrm{ON}}$ analog switch between `VCOR1` (`Pin 31`) and `GND`, while the resulting `VCORE` dip depth and width are shaped by the switch's propagation delay and local decoupling network.
-- **Oscilloscope Capture Breakdown (`50.00 µs/div`, Trigger Delay `+517.3 ms` at `2.92 V`)**:
-  - **Channel 1 (Yellow — `1.00 V/div`)**: Monitors the main `3.3V` target supply (`Vmax = 3.44 V`, `Vmin = 3.20 V`, `Vpp = 240 mV`), confirming that the primary power rail remains well above brown-out reset thresholds during the fault event.
-  - **Channel 2 (Cyan — `100 mV/div`, AC-Coupled)**: Captures the sharp downward **crowbar voltage dip** on `VCOR1`, followed by inductive overshoot/ringing and a visible shift in core current ripple—indicating successful instruction corruption / option-byte latch bypass inside the STM32F205 pipeline.
+This calculation gives the duration of one clock cycle. Establishing the smallest programmable pulse increment requires the gateware configuration. Establishing the pulse width at the target requires a waveform measurement.
 
-| Glitch Parameter | Value / Specification | Hardware Source |
-| :--- | :--- | :--- |
-| **FPGA Glitch Clock** | `128 MHz` (`32 MHz × 4` DCM/PLL) | Papilio Pro (Spartan-6 LX9) |
-| **Timing Step Resolution** | `7.8125 ns` (`1 FPGA clock cycle @ 128 MHz`) | Synchronous Verilog State Machine (`main.v` -> `P119`) |
-| **Crowbar Switching Element** | `MAX4684 / MAX4685` | `IC2` (`VCOR1` / `Pin 31` to `GND`) |
-| **Target Supply Stability (`CH1`)** | `3.20 V – 3.44 V` (`240 mVpp`) | `IC1` (`3.3V` Rail / `Pin 64`) |
-| **Core Transient Response (`CH2`)** | Sharp negative dip + ringing shift | `GLITCH SIGNAL` Test Point (`AC-Coupled`) |
+| Capture item | Reported value or observation |
+| :--- | :--- |
+| **Horizontal scale** | `50.00 µs/div` |
+| **Channel 1 scale** | `1.00 V/div` |
+| **Channel 1 voltage** | `Vmin = 3.20 V, Vmax = 3.44 V, Vpp = 240 mV` |
+| **Channel 2 scale** | `100 mV/div, AC-coupled` |
+| **Channel 2 waveform** | A downward transient followed by ringing |
+
+Channel 1 gives the displayed supply range during the capture. AC coupling on Channel 2 shows changes in voltage while suppressing the DC level. The capture alone cannot establish the absolute minimum core voltage, the instruction executed by the MCU, or the protection state after the event.
 
 ### 2. Custom FPGA SWD Port Signals (`SCLK` & `SWDIO`)
 
-![Custom FPGA SWD Signals on Rigol Oscilloscope](https://hexchiper.com/images/gallery/gallery-06.jpg)
+![SWD clock and data signals captured on a Rigol oscilloscope](https://hexchiper.com/images/gallery/gallery-06.jpg)
 
-Capture of the **Custom SWD Port** signals generated directly by `main.v` on the **Papilio Pro Spartan-6** to verify debug port reactivation immediately after downgrading RDP2:
-- **Timebase & Trigger**: `10.00 µs/div` with trigger delay `+51.20 µs` on Channel 1 rising edge (`2.64 V`).
-- **Channel 1 (Yellow — `2.00 V/div`)**: **`SCLK` (`SWCLK`)** clock bursts driven by the FPGA (`Vmax = 3.60 V`, `Vmin = -560 mV`, `Vpp = 4.16 V`).
-- **Channel 2 (Cyan — `2.00 V/div`)**: **`SWDIO`** bidirectional data frames synchronized with `SCLK`, confirming active SWD response packets from the target once RDP2 is downgraded to RDP1.
+*SWD clock and data signals captured on a Rigol oscilloscope*
+
+| Capture item | Reported value or observation |
+| :--- | :--- |
+| **Horizontal scale** | `10.00 µs/div` |
+| **Channel 1** | Signal labeled `SCLK (SWCLK)`, `2.00 V/div` |
+| **Channel 2** | Signal labeled `SWDIO`, `2.00 V/div` |
+
+The capture shows clock bursts and transitions on the data line. Attributing a response to the target requires a decoded transaction that identifies when the target drives `SWDIO`. The two traces alone do not establish an RDP downgrade.
 
 ---
 
 ## Oscilloscope Test Points
 
-| Test Point Label | Circuit Location | Measured Parameter |
-| :--- | :--- | :--- |
-| **`SIG1`** | `P117` / `LED 2` trace | External synchronization trigger from `main.v` to oscilloscope |
-| **`PWR`** | `IC1` (`MAX4684/85`) output | Regulated `3.3V` / `5V` supply stability to target |
-| **`GLITCH SIGNAL`** | *Safety Switch* output -> `VCOR1` | Crowbar voltage drop depth and `7.8125 ns`-step pulse response |
-| **`GND`** | Main Ground header | Oscilloscope probe ground reference clip |
+| Test point | Measurement |
+| :--- | :--- |
+| `SIG1` | Carrier synchronization signal for correlating a capture with an FPGA event |
+| `PWR` | Voltage at the switched target supply output |
+| `GLITCH SIGNAL` | Waveform at the labeled pulse-circuit test point |
+| `GND` | Common reference for the measurement |
 
 ---
 
 ## Disclaimer
 
-This hardware design, FPGA gateware documentation, and demonstration video are published strictly for **hardware security research, authorized device recovery, and educational purposes**. The author assumes no liability for any misuse of this information or hardware outside lawful testing environments.
+This project is intended for hardware security research, authorized device recovery, and education. Test only hardware you own or have explicit authorization to assess. Fault injection can damage the target or cause data loss.
