@@ -2,7 +2,7 @@
 
 [![Technique](https://img.shields.io/badge/Technique-Voltage%20Glitch%20Fault%20Injection-critical.svg)](#two-stage-rdp2--rdp1-bypass-workflow)
 [![Clock](https://img.shields.io/badge/Clock-128%20MHz%20(7.8125%20ns)-blueviolet.svg)](#fpga-gateware-architecture-mainv)
-[![FPGA](https://img.shields.io/badge/FPGA-Papilio%20Pro%20(Spartan--6%20LX9)-ff69b4.svg)](#fpga-gateware-architecture-mainv)
+[![FPGA](https://img.shields.io/badge/FPGA-Papilio%20Pro%20(Spartan--6%20LX9)-red.svg)](#fpga-gateware-architecture-mainv)
 [![Target](https://img.shields.io/badge/Target-STM32F205%20(LQFP64)-blue.svg)](#system-architecture--wiring-schematic)
 [![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/nCOxKqDhmdc)
 
@@ -12,13 +12,28 @@ The project describes an FPGA design for target power control, pulse generation,
 
 ---
 
+## Table of Contents
+
+- [Video Demonstration](#video-demonstration)
+- [Two-Stage RDP2 & RDP1 Bypass Workflow](#two-stage-rdp2--rdp1-bypass-workflow)
+- [FPGA Gateware Architecture (`main.v`)](#fpga-gateware-architecture-mainv)
+- [System Architecture & Wiring Schematic](#system-architecture--wiring-schematic)
+- [Pinout Mapping](#pinout-mapping)
+- [Operating Modes & Jumper Configuration (`BOOT0`)](#operating-modes--jumper-configuration-boot0)
+- [Custom Carrier PCB (`BITCOIN TREZOR` Shield)](#custom-carrier-pcb-bitcoin-trezor-shield)
+- [Oscilloscope Signal Analysis (RIGOL)](#oscilloscope-signal-analysis-rigol)
+- [Oscilloscope Test Points](#oscilloscope-test-points)
+- [Disclaimer](#disclaimer)
+
+---
+
 ## Video Demonstration
 
 The project video presents the hardware setup and the author's reported results for the RDP2 and RDP1 experiments, flash extraction, and offline PIN recovery.
 
-[![Watch the hardware demonstration on YouTube](https://img.youtube.com/vi/nCOxKqDhmdc/hqdefault.jpg)](https://youtu.be/nCOxKqDhmdc)
+[![Watch the hardware demonstration on YouTube](https://img.youtube.com/vi/nCOxKqDhmdc/maxresdefault.jpg)](https://youtu.be/nCOxKqDhmdc)
 
-- [Watch the hardware demonstration on YouTube](https://youtu.be/nCOxKqDhmdc)
+- **Watch the hardware demonstration on YouTube:** https://youtu.be/nCOxKqDhmdc
 
 ---
 
@@ -48,17 +63,15 @@ The project identifies `main.v` as the top-level Verilog module for the Papilio 
 
 ![Papilio Pro Spartan-6 and STM32F205 carrier board wiring schematic](https://hexchiper.com/images/image.png)
 
-*Papilio Pro Spartan-6 and STM32F205 carrier board wiring schematic*
-
 ### Key Hardware Components
 
 1. **Papilio Pro (Xilinx Spartan-6 LX9 FPGA).** Hosts the gateware and connects to the carrier board through the Papilio wing headers.
 2. **MAX4684 / MAX4685 analog switches.** The project identifies `IC1` as the target power switch and `IC2` as the switching element for the pulse circuit.
-3. **`QFP64-0.5-REV1` socket and Trezor target interface.** The carrier provides a socket for the packaged MCU and a separate interface for board-level testing.
+3. **QFP64-0.5-REV1 socket and Trezor target interface.** The carrier provides a socket for the packaged MCU and a separate interface for board-level testing.
 4. **Safety Switch.** A physical switch isolates the pulse circuit from the target during handling and normal operation.
 5. **USB-to-TTL interface.** Provides a host-side connection for observing serial traffic.
 
-> **Supply Voltage Note:** The carrier drawing includes `+5V` and `+3V3` labels. The STM32F205 `VDD` operating range extends to **3.6 V**. A `+5V` marking on the carrier must not be interpreted as permission to apply 5 V directly to the MCU supply. See the [STM32F205 datasheet](https://www.st.com/resource/en/datasheet/stm32f205rg.pdf).
+> **Supply Voltage Warning:** The carrier drawing includes `+5V` and `+3V3` labels. The STM32F205 `VDD` operating range extends to `3.6 V`. A `+5V` marking on the carrier must not be interpreted as permission to apply `5 V` directly to the MCU supply. See the [STM32F205 datasheet](https://www.st.com/resource/en/datasheet/stm32f205rg.pdf).
 
 ---
 
@@ -71,9 +84,9 @@ The design uses three naming systems. A signal name in `main.v`, a Papilio packa
 | **FPGA signal name and direction** | Top-level Verilog port declaration and assignments |
 | **Papilio Pro package pin** | FPGA constraints file (`.ucf`) for the build |
 | **Carrier header, switch, and test-point labels** | Carrier schematic and PCB silkscreen |
-| **STM32F205 pin number and electrical function** | `LQFP64` pinout in the STM32F205 datasheet |
+| **STM32F205 pin number and electrical function** | LQFP64 pinout in the STM32F205 datasheet |
 
-*The numeric FPGA-to-target mapping for this revision still requires verification against the constraints file and carrier schematic.*
+> *Note: The numeric FPGA-to-target mapping for this revision still requires verification against the constraints file and carrier schematic.*
 
 ---
 
@@ -84,7 +97,7 @@ The design uses three naming systems. A signal name in `main.v`, a Papilio packa
 | **Normal operation** | Isolate the pulse circuit with the Safety Switch and use the target's normal firmware boot configuration. |
 | **Measurement** | Record the boot configuration and Safety Switch position used for the capture so the waveform can be associated with the correct board state. |
 
-Power down the carrier and isolate the pulse circuit before inserting or removing the MCU from the `QFP64` socket. The boot source depends on the target's boot configuration and protection state.
+> **Handling Precaution:** Power down the carrier and isolate the pulse circuit before inserting or removing the MCU from the QFP64 socket. The boot source depends on the target's boot configuration and protection state.
 
 ---
 
@@ -92,13 +105,11 @@ Power down the carrier and isolate the pulse circuit before inserting or removin
 
 ![Custom carrier PCB layout](https://hexchiper.com/images/gallery/gallery-05.jpg)
 
-*Custom carrier PCB layout*
-
 The custom carrier stacks onto the Papilio Pro wing headers and brings the target fixture, switching components, and measurement points onto one board.
 
 - **Control and power section.** Includes `BTN1`, `BTN2`, status indicators `LED1`–`LED3`, the `SIG1` test point, power selectors, and the `USB TTL` header.
 - **Switching section.** Contains the analog switches, Safety Switch, and pulse-circuit test point.
-- **Target interface.** Provides a `QFP64` footprint and dedicated contact pads for the Trezor fixture.
+- **Target interface.** Provides a QFP64 footprint and dedicated contact pads for the Trezor fixture.
 
 ---
 
@@ -108,12 +119,10 @@ The custom carrier stacks onto the Papilio Pro wing headers and brings the targe
 
 ![Voltage transient captured on a Rigol oscilloscope](https://hexchiper.com/images/gallery/gallery-01.jpg)
 
-*Voltage transient captured on a Rigol oscilloscope*
-
 At the stated FPGA clock frequency, the nominal clock period is
 
 $$
-T_{mathrm{clk}} = rac{1}{128,mathrm{MHz}} = 7.8125,mathrm{ns}
+T_{\mathrm{clk}} = \frac{1}{128\,\mathrm{MHz}} = 7.8125\,\mathrm{ns}
 $$
 
 This calculation gives the duration of one clock cycle. Establishing the smallest programmable pulse increment requires the gateware configuration. Establishing the pulse width at the target requires a waveform measurement.
@@ -122,8 +131,8 @@ This calculation gives the duration of one clock cycle. Establishing the smalles
 | :--- | :--- |
 | **Horizontal scale** | `50.00 µs/div` |
 | **Channel 1 scale** | `1.00 V/div` |
-| **Channel 1 voltage** | `Vmin = 3.20 V, Vmax = 3.44 V, Vpp = 240 mV` |
-| **Channel 2 scale** | `100 mV/div, AC-coupled` |
+| **Channel 1 voltage** | `Vmin = 3.20 V`, `Vmax = 3.44 V`, `Vpp = 240 mV` |
+| **Channel 2 scale** | `100 mV/div`, AC-coupled |
 | **Channel 2 waveform** | A downward transient followed by ringing |
 
 Channel 1 gives the displayed supply range during the capture. AC coupling on Channel 2 shows changes in voltage while suppressing the DC level. The capture alone cannot establish the absolute minimum core voltage, the instruction executed by the MCU, or the protection state after the event.
@@ -132,12 +141,10 @@ Channel 1 gives the displayed supply range during the capture. AC coupling on Ch
 
 ![SWD clock and data signals captured on a Rigol oscilloscope](https://hexchiper.com/images/gallery/gallery-06.jpg)
 
-*SWD clock and data signals captured on a Rigol oscilloscope*
-
 | Capture item | Reported value or observation |
 | :--- | :--- |
 | **Horizontal scale** | `10.00 µs/div` |
-| **Channel 1** | Signal labeled `SCLK (SWCLK)`, `2.00 V/div` |
+| **Channel 1** | Signal labeled `SCLK` (`SWCLK`), `2.00 V/div` |
 | **Channel 2** | Signal labeled `SWDIO`, `2.00 V/div` |
 
 The capture shows clock bursts and transitions on the data line. Attributing a response to the target requires a decoded transaction that identifies when the target drives `SWDIO`. The two traces alone do not establish an RDP downgrade.
@@ -148,10 +155,10 @@ The capture shows clock bursts and transitions on the data line. Attributing a r
 
 | Test point | Measurement |
 | :--- | :--- |
-| `SIG1` | Carrier synchronization signal for correlating a capture with an FPGA event |
-| `PWR` | Voltage at the switched target supply output |
-| `GLITCH SIGNAL` | Waveform at the labeled pulse-circuit test point |
-| `GND` | Common reference for the measurement |
+| **`SIG1`** | Carrier synchronization signal for correlating a capture with an FPGA event |
+| **`PWR`** | Voltage at the switched target supply output |
+| **`GLITCH SIGNAL`** | Waveform at the labeled pulse-circuit test point |
+| **`GND`** | Common reference for the measurement |
 
 ---
 
