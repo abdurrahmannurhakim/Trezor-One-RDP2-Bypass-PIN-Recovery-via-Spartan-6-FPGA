@@ -1,4 +1,8 @@
+<div align="center">
+
 # STM32F205 FPGA Voltage Glitcher (RDP1 & RDP2 Fault Injection)
+
+**Hardware Fault Injection Platform on Papilio Pro (Xilinx Spartan-6 LX9) Targeting STM32F205 (LQFP64 / Trezor One Architecture)**
 
 [![Technique](https://img.shields.io/badge/Technique-Voltage%20Glitch%20Fault%20Injection-critical.svg)](#two-stage-rdp2--rdp1-bypass-workflow)
 [![Clock](https://img.shields.io/badge/Clock-128%20MHz%20(7.8125%20ns)-blueviolet.svg)](#fpga-gateware-architecture-mainv)
@@ -6,14 +10,22 @@
 [![Target](https://img.shields.io/badge/Target-STM32F205%20(LQFP64)-blue.svg)](#system-architecture--wiring-schematic)
 [![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/nCOxKqDhmdc)
 
+[Overview](#overview) • [Video Demo](#video-demonstration) • [Bypass Workflow](#two-stage-rdp2--rdp1-bypass-workflow) • [FPGA Gateware](#fpga-gateware-architecture-mainv) • [Schematic](#system-architecture--wiring-schematic) • [Carrier PCB](#custom-carrier-pcb-bitcoin-trezor-shield) • [Oscilloscope](#oscilloscope-signal-analysis-rigol)
+
+</div>
+
+---
+
+## Overview
+
 A hardware platform for voltage glitch fault injection, built around the **Papilio Pro (Xilinx Spartan-6 LX9 FPGA)** and an **STM32F205** target in an **LQFP64** package. The project studies readout protection on hardware based on the **Trezor One** architecture.
 
 The project describes an FPGA design for target power control, pulse generation, and SWD and UART communication. Its stated clock frequency is **128 MHz**, corresponding to a nominal clock period of **7.8125 ns**. The duration of a voltage transient at the target is a separate quantity measured on the oscilloscope.
 
----
+<details>
+<summary><strong>Table of Contents (Click to Expand)</strong></summary>
 
-## Table of Contents
-
+- [Overview](#overview)
 - [Video Demonstration](#video-demonstration)
 - [Two-Stage RDP2 & RDP1 Bypass Workflow](#two-stage-rdp2--rdp1-bypass-workflow)
 - [FPGA Gateware Architecture (`main.v`)](#fpga-gateware-architecture-mainv)
@@ -25,15 +37,21 @@ The project describes an FPGA design for target power control, pulse generation,
 - [Oscilloscope Test Points](#oscilloscope-test-points)
 - [Disclaimer](#disclaimer)
 
+</details>
+
 ---
 
 ## Video Demonstration
 
 The project video presents the hardware setup and the author's reported results for the RDP2 and RDP1 experiments, flash extraction, and offline PIN recovery.
 
+<div align="center">
+
 [![Watch the hardware demonstration on YouTube](https://img.youtube.com/vi/nCOxKqDhmdc/maxresdefault.jpg)](https://youtu.be/nCOxKqDhmdc)
 
-- **Watch the hardware demonstration on YouTube:** https://youtu.be/nCOxKqDhmdc
+**[Watch the hardware demonstration on YouTube](https://youtu.be/nCOxKqDhmdc)**
+
+</div>
 
 ---
 
@@ -61,7 +79,13 @@ The project identifies `main.v` as the top-level Verilog module for the Papilio 
 
 ## System Architecture & Wiring Schematic
 
+<div align="center">
+
 ![Papilio Pro Spartan-6 and STM32F205 carrier board wiring schematic](https://hexchiper.com/images/image.png)
+
+*Papilio Pro Spartan-6 and STM32F205 carrier board wiring schematic*
+
+</div>
 
 ### Key Hardware Components
 
@@ -71,7 +95,8 @@ The project identifies `main.v` as the top-level Verilog module for the Papilio 
 4. **Safety Switch.** A physical switch isolates the pulse circuit from the target during handling and normal operation.
 5. **USB-to-TTL interface.** Provides a host-side connection for observing serial traffic.
 
-> **Supply Voltage Warning:** The carrier drawing includes `+5V` and `+3V3` labels. The STM32F205 `VDD` operating range extends to `3.6 V`. A `+5V` marking on the carrier must not be interpreted as permission to apply `5 V` directly to the MCU supply. See the [STM32F205 datasheet](https://www.st.com/resource/en/datasheet/stm32f205rg.pdf).
+> [!WARNING]
+> The carrier drawing includes `+5V` and `+3V3` labels. The STM32F205 `VDD` operating range extends to `3.6 V`. A `+5V` marking on the carrier must not be interpreted as permission to apply `5 V` directly to the MCU supply. See the [STM32F205 datasheet](https://www.st.com/resource/en/datasheet/stm32f205rg.pdf).
 
 ---
 
@@ -86,7 +111,8 @@ The design uses three naming systems. A signal name in `main.v`, a Papilio packa
 | **Carrier header, switch, and test-point labels** | Carrier schematic and PCB silkscreen |
 | **STM32F205 pin number and electrical function** | LQFP64 pinout in the STM32F205 datasheet |
 
-> *Note: The numeric FPGA-to-target mapping for this revision still requires verification against the constraints file and carrier schematic.*
+> [!NOTE]
+> The numeric FPGA-to-target mapping for this revision still requires verification against the constraints file and carrier schematic.
 
 ---
 
@@ -97,13 +123,20 @@ The design uses three naming systems. A signal name in `main.v`, a Papilio packa
 | **Normal operation** | Isolate the pulse circuit with the Safety Switch and use the target's normal firmware boot configuration. |
 | **Measurement** | Record the boot configuration and Safety Switch position used for the capture so the waveform can be associated with the correct board state. |
 
-> **Handling Precaution:** Power down the carrier and isolate the pulse circuit before inserting or removing the MCU from the QFP64 socket. The boot source depends on the target's boot configuration and protection state.
+> [!CAUTION]
+> Power down the carrier and isolate the pulse circuit before inserting or removing the MCU from the QFP64 socket. The boot source depends on the target's boot configuration and protection state.
 
 ---
 
 ## Custom Carrier PCB (`BITCOIN TREZOR` Shield)
 
+<div align="center">
+
 ![Custom carrier PCB layout](https://hexchiper.com/images/gallery/gallery-05.jpg)
+
+*Custom carrier PCB layout*
+
+</div>
 
 The custom carrier stacks onto the Papilio Pro wing headers and brings the target fixture, switching components, and measurement points onto one board.
 
@@ -117,7 +150,13 @@ The custom carrier stacks onto the Papilio Pro wing headers and brings the targe
 
 ### 1. Crowbar Voltage Glitch and `VCORE` Waveform
 
+<div align="center">
+
 ![Voltage transient captured on a Rigol oscilloscope](https://hexchiper.com/images/gallery/gallery-01.jpg)
+
+*Voltage transient captured on a Rigol oscilloscope*
+
+</div>
 
 At the stated FPGA clock frequency, the nominal clock period is
 
@@ -137,9 +176,17 @@ This calculation gives the duration of one clock cycle. Establishing the smalles
 
 Channel 1 gives the displayed supply range during the capture. AC coupling on Channel 2 shows changes in voltage while suppressing the DC level. The capture alone cannot establish the absolute minimum core voltage, the instruction executed by the MCU, or the protection state after the event.
 
+---
+
 ### 2. Custom FPGA SWD Port Signals (`SCLK` & `SWDIO`)
 
+<div align="center">
+
 ![SWD clock and data signals captured on a Rigol oscilloscope](https://hexchiper.com/images/gallery/gallery-06.jpg)
+
+*SWD clock and data signals captured on a Rigol oscilloscope*
+
+</div>
 
 | Capture item | Reported value or observation |
 | :--- | :--- |
@@ -164,4 +211,5 @@ The capture shows clock bursts and transitions on the data line. Attributing a r
 
 ## Disclaimer
 
-This project is intended for hardware security research, authorized device recovery, and education. Test only hardware you own or have explicit authorization to assess. Fault injection can damage the target or cause data loss.
+> [!IMPORTANT]
+> This project is intended for hardware security research, authorized device recovery, and education. Test only hardware you own or have explicit authorization to assess. Fault injection can damage the target or cause data loss.
