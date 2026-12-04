@@ -7,15 +7,15 @@
 [![Target](https://img.shields.io/badge/MCU-STM32F205%20(QFP64)-blue.svg)](#system-architecture--wiring-schematic)
 [![YouTube Demo](https://img.shields.io/badge/YouTube-Hardware%20Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/nCOxKqDhmdc)
 
-A high-precision **Voltage Glitch** hardware platform—a physical **Fault Injection** technique—built around the **Papilio Pro (Xilinx Spartan-6 LX9 FPGA)** and targeting **STM32F205** microcontrollers (*Trezor One* architecture / **QFP64** package).
+A high-precision **Voltage Glitch** hardware platform a physical **Fault Injection** technique built around the **Papilio Pro (Xilinx Spartan-6 LX9 FPGA)** and targeting **STM32F205** microcontrollers (*Trezor One* architecture / **QFP64** package).
 
-Unlike baseline setups limited to **Readout Protection Level 1 (RDP1)**, this architecture is upgraded to bypass **both RDP Level 2 (RDP2) and RDP Level 1 (RDP1)**. Inside the top-level Verilog design (`main.v`), the Spartan-6 DCM/PLL synthesizes a **128 MHz** clock (`7.8125 ns` per single FPGA clock cycle) to drive a deterministic crowbar trigger state machine alongside hardware-accelerated **Custom SWD Master** and **Custom UART** cores—eliminating host USB latency during debug verification and protected memory extraction.
+Unlike baseline setups limited to **Readout Protection Level 1 (RDP1)**, this architecture is upgraded to bypass **both RDP Level 2 (RDP2) and RDP Level 1 (RDP1)**. Inside the top-level Verilog design (`main.v`), the Spartan-6 DCM/PLL synthesizes a **128 MHz** clock (`7.8125 ns` per single FPGA clock cycle) to drive a deterministic crowbar trigger state machine alongside hardware accelerated **Custom SWD Master** and **Custom UART** cores eliminating host USB latency during debug verification and protected memory extraction.
 
 ---
 
 ## Video Demonstration
 
-Watch the complete hardware fault-injection demonstration—covering **RDP2 downgrade**, **RDP1 / System Memory bypass**, encrypted flash extraction, and PIN recovery—on YouTube:
+Watch the complete hardware fault injection demonstration covering **RDP2 downgrade**, **RDP1 / System Memory bypass**, encrypted flash extraction, and PIN recovery on YouTube:
 
 - **YouTube Demo:** https://youtu.be/nCOxKqDhmdc
 
