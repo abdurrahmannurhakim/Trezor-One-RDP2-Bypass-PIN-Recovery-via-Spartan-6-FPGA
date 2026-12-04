@@ -209,6 +209,11 @@ The capture shows clock bursts and transitions on the data line. Attributing a r
 
 ---
 
+## Author
+
+**Abdurrahman Nurhakim**  
+[Web Portfolio](https://abdurrahman-nurhakim.web.app/)
+
 ## Disclaimer
 
 > [!IMPORTANT]
