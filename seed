@@ -1,0 +1,45 @@
+`define INIT_DATA_ADDRESS_SEED \
+/* Alamat 0x08008300 (index 0) */ \
+    /* Byte 0: 0x08 -> 00001000 */ \
+    data_address[0][0][0] = 0;     data_address[0][0][1] = 0;     data_address[0][0][2] = 0;     data_address[0][0][3] = 1;     data_address[0][0][4] = 0;     data_address[0][0][5] = 0;     data_address[0][0][6] = 0;     data_address[0][0][7] = 0; \
+    /* Byte 1: 0x00 -> 00000000 */ \
+    data_address[0][1][0] = 0;     data_address[0][1][1] = 0;     data_address[0][1][2] = 0;     data_address[0][1][3] = 0;     data_address[0][1][4] = 0;     data_address[0][1][5] = 0;     data_address[0][1][6] = 0;     data_address[0][1][7] = 0; \
+    /* Byte 2: 0x83 -> 10000011 */ \
+    data_address[0][2][0] = 1;     data_address[0][2][1] = 1;     data_address[0][2][2] = 0;     data_address[0][2][3] = 0;     data_address[0][2][4] = 0;     data_address[0][2][5] = 0;     data_address[0][2][6] = 0;     data_address[0][2][7] = 1; \
+    /* Byte 3: 0x00 -> 00000000 */ \
+    data_address[0][3][0] = 0;     data_address[0][3][1] = 0;     data_address[0][3][2] = 0;     data_address[0][3][3] = 0;     data_address[0][3][4] = 0;     data_address[0][3][5] = 0;     data_address[0][3][6] = 0;     data_address[0][3][7] = 0; \
+    /* Byte 4: 0x8B -> 10001011 */ \
+    data_address[0][4][0] = 1;     data_address[0][4][1] = 1;     data_address[0][4][2] = 0;     data_address[0][4][3] = 1;     data_address[0][4][4] = 0;     data_address[0][4][5] = 0;     data_address[0][4][6] = 0;     data_address[0][4][7] = 1; \
+/* Alamat 0x08008200 (index 1) */ \
+    /* Byte 0: 0x08 -> 00001000 */ \
+    data_address[1][0][0] = 0;     data_address[1][0][1] = 0;     data_address[1][0][2] = 0;     data_address[1][0][3] = 1;     data_address[1][0][4] = 0;     data_address[1][0][5] = 0;     data_address[1][0][6] = 0;     data_address[1][0][7] = 0; \
+    /* Byte 1: 0x00 -> 00000000 */ \
+    data_address[1][1][0] = 0;     data_address[1][1][1] = 0;     data_address[1][1][2] = 0;     data_address[1][1][3] = 0;     data_address[1][1][4] = 0;     data_address[1][1][5] = 0;     data_address[1][1][6] = 0;     data_address[1][1][7] = 0; \
+    /* Byte 2: 0x82 -> 10000010 */ \
+    data_address[1][2][0] = 0;     data_address[1][2][1] = 1;     data_address[1][2][2] = 0;     data_address[1][2][3] = 0;     data_address[1][2][4] = 0;     data_address[1][2][5] = 0;     data_address[1][2][6] = 0;     data_address[1][2][7] = 1; \
+    /* Byte 3: 0x00 -> 00000000 */ \
+    data_address[1][3][0] = 0;     data_address[1][3][1] = 0;     data_address[1][3][2] = 0;     data_address[1][3][3] = 0;     data_address[1][3][4] = 0;     data_address[1][3][5] = 0;     data_address[1][3][6] = 0;     data_address[1][3][7] = 0; \
+    /* Byte 4: 0x8A -> 10001010 */ \
+    data_address[1][4][0] = 0;     data_address[1][4][1] = 1;     data_address[1][4][2] = 0;     data_address[1][4][3] = 1;     data_address[1][4][4] = 0;     data_address[1][4][5] = 0;     data_address[1][4][6] = 0;     data_address[1][4][7] = 1; \
+/* Alamat 0x08008100 (index 2) */ \
+    /* Byte 0: 0x08 -> 00001000 */ \
+    data_address[2][0][0] = 0;     data_address[2][0][1] = 0;     data_address[2][0][2] = 0;     data_address[2][0][3] = 1;     data_address[2][0][4] = 0;     data_address[2][0][5] = 0;     data_address[2][0][6] = 0;     data_address[2][0][7] = 0; \
+    /* Byte 1: 0x00 -> 00000000 */ \
+    data_address[2][1][0] = 0;     data_address[2][1][1] = 0;     data_address[2][1][2] = 0;     data_address[2][1][3] = 0;     data_address[2][1][4] = 0;     data_address[2][1][5] = 0;     data_address[2][1][6] = 0;     data_address[2][1][7] = 0; \
+    /* Byte 2: 0x81 -> 10000001 */ \
+    data_address[2][2][0] = 1;     data_address[2][2][1] = 0;     data_address[2][2][2] = 0;     data_address[2][2][3] = 0;     data_address[2][2][4] = 0;     data_address[2][2][5] = 0;     data_address[2][2][6] = 0;     data_address[2][2][7] = 1; \
+    /* Byte 3: 0x00 -> 00000000 */ \
+    data_address[2][3][0] = 0;     data_address[2][3][1] = 0;     data_address[2][3][2] = 0;     data_address[2][3][3] = 0;     data_address[2][3][4] = 0;     data_address[2][3][5] = 0;     data_address[2][3][6] = 0;     data_address[2][3][7] = 0; \
+    /* Byte 4: 0x89 -> 10001001 */ \
+    data_address[2][4][0] = 1;     data_address[2][4][1] = 0;     data_address[2][4][2] = 0;     data_address[2][4][3] = 1;     data_address[2][4][4] = 0;     data_address[2][4][5] = 0;     data_address[2][4][6] = 0;     data_address[2][4][7] = 1; \
+/* Alamat 0x08008000 (index 3) */ \
+    /* Byte 0: 0x08 -> 00001000 */ \
+    data_address[3][0][0] = 0;     data_address[3][0][1] = 0;     data_address[3][0][2] = 0;     data_address[3][0][3] = 1;     data_address[3][0][4] = 0;     data_address[3][0][5] = 0;     data_address[3][0][6] = 0;     data_address[3][0][7] = 0; \
+    /* Byte 1: 0x00 -> 00000000 */ \
+    data_address[3][1][0] = 0;     data_address[3][1][1] = 0;     data_address[3][1][2] = 0;     data_address[3][1][3] = 0;     data_address[3][1][4] = 0;     data_address[3][1][5] = 0;     data_address[3][1][6] = 0;     data_address[3][1][7] = 0; \
+    /* Byte 2: 0x80 -> 10000000 */ \
+    data_address[3][2][0] = 0;     data_address[3][2][1] = 0;     data_address[3][2][2] = 0;     data_address[3][2][3] = 0;     data_address[3][2][4] = 0;     data_address[3][2][5] = 0;     data_address[3][2][6] = 0;     data_address[3][2][7] = 1; \
+    /* Byte 3: 0x00 -> 00000000 */ \
+    data_address[3][3][0] = 0;     data_address[3][3][1] = 0;     data_address[3][3][2] = 0;     data_address[3][3][3] = 0;     data_address[3][3][4] = 0;     data_address[3][3][5] = 0;     data_address[3][3][6] = 0;     data_address[3][3][7] = 0; \
+    /* Byte 4: 0x88 -> 10001000 */ \
+    data_address[3][4][0] = 0;     data_address[3][4][1] = 0;     data_address[3][4][2] = 0;     data_address[3][4][3] = 1;     data_address[3][4][4] = 0;     data_address[3][4][5] = 0;     data_address[3][4][6] = 0;     data_address[3][4][7] = 1; \

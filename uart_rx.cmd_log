@@ -1,0 +1,1 @@
+xst -intstyle ise -ifn "/home/rnd-07/Music/spartan_6_glitch_auto/voltage_glitch_fpga/uart_rx.xst" -ofn "/home/rnd-07/Music/spartan_6_glitch_auto/voltage_glitch_fpga/uart_rx.syr" 

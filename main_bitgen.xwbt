@@ -1,0 +1,8 @@
+INTSTYLE=ise
+INFILE=/home/rnd-07/Music/spartan_6_glitch_auto/voltage_glitch_fpga/main.ncd
+OUTFILE=/home/rnd-07/Music/spartan_6_glitch_auto/voltage_glitch_fpga/main.bit
+FAMILY=Spartan6
+PART=xc6slx9-3tqg144
+WORKINGDIR=/home/rnd-07/Music/spartan_6_glitch_auto/voltage_glitch_fpga
+LICENSE=WebPack
+USER_INFO=213296025_0_0_856

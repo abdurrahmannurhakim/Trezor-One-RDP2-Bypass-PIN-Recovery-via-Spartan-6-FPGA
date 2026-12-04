@@ -1,0 +1,32 @@
+# Pin Assignments untuk Clock dan Reset
+NET "i_Clock"      LOC = "P94"   | IOSTANDARD = LVCMOS33;
+NET "i_Reset"      LOC = "P16"   | IOSTANDARD = LVCMOS33;
+
+#glitch_UART
+# Pin Assignments untuk Sinyal Glitch Generator
+NET "glitch_start"     LOC = "P114" | IOSTANDARD = LVCMOS33 | PULLDOWN;
+NET "glitch_counter"   LOC = "P116" | IOSTANDARD = LVCMOS33 | PULLDOWN;
+NET "glitch_signal"    LOC = "P119" | IOSTANDARD = LVCMOS33;
+NET "power_signal"     LOC = "P120" | IOSTANDARD = LVCMOS33;
+NET "go_to_bootloader" LOC = "P115" | IOSTANDARD = LVCMOS33;
+NET "command_rx" LOC = "P133" | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "command_tx" LOC = "P134" | IOSTANDARD = LVCMOS33;
+NET "monitor_rx" LOC = "P131" | IOSTANDARD = LVCMOS33;
+NET "monitor_tx" LOC = "P127" | IOSTANDARD = LVCMOS33;
+NET "width_sig" LOC = "P126" | IOSTANDARD = LVCMOS33;
+NET "status_bootloader" LOC = "P118" | IOSTANDARD = LVCMOS33;
+NET "hash_added_status" LOC = "P117" | IOSTANDARD = LVCMOS33;
+
+# Pin Assignments untuk SWD Interface
+NET "sclk"       LOC = "P99"   | IOSTANDARD = LVCMOS33;
+NET "swdio"      LOC = "P100"  | IOSTANDARD = LVCMOS33;
+NET "output_swd" LOC = "P93"   | IOSTANDARD = LVCMOS33;
+NET "swdio_in"   LOC = "P98"   | IOSTANDARD = LVCMOS33;
+
+# Timing Constraints untuk i_Clock (32 MHz)
+NET "i_Clock" TNM_NET = "CLKIN_GROUP";
+TIMESPEC "TS_CLKIN_GROUP" = PERIOD "i_Clock" 31.25 ns HIGH 50.0;
+
+# Timing Constraints untuk clk_pll (128 MHz)
+NET "clk_pll" TNM_NET = "CLKPLL_GROUP";
+TIMESPEC "TS_CLKPLL_GROUP" = PERIOD "clk_pll" 7.8125 ns HIGH 50.0;

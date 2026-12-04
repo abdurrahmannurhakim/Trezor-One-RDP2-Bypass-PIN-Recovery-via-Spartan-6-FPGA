@@ -1,0 +1,484 @@
+//! **************************************************************************
+// Written by: Map P.20131013 on Sun Jul 20 16:58:53 2025
+//! **************************************************************************
+
+SCHEMATIC START;
+COMP "glitch_start" LOCATE = SITE "P114" LEVEL 1;
+COMP "glitch_signal" LOCATE = SITE "P119" LEVEL 1;
+COMP "sclk" LOCATE = SITE "P99" LEVEL 1;
+COMP "glitch_counter" LOCATE = SITE "P116" LEVEL 1;
+COMP "monitor_rx" LOCATE = SITE "P131" LEVEL 1;
+COMP "monitor_tx" LOCATE = SITE "P127" LEVEL 1;
+COMP "i_Clock" LOCATE = SITE "P94" LEVEL 1;
+COMP "i_Reset" LOCATE = SITE "P16" LEVEL 1;
+COMP "swdio" LOCATE = SITE "P100" LEVEL 1;
+COMP "go_to_bootloader" LOCATE = SITE "P115" LEVEL 1;
+COMP "hash_added_status" LOCATE = SITE "P117" LEVEL 1;
+COMP "output_swd" LOCATE = SITE "P93" LEVEL 1;
+COMP "status_bootloader" LOCATE = SITE "P118" LEVEL 1;
+COMP "command_rx" LOCATE = SITE "P133" LEVEL 1;
+COMP "command_tx" LOCATE = SITE "P134" LEVEL 1;
+COMP "power_signal" LOCATE = SITE "P120" LEVEL 1;
+COMP "width_sig" LOCATE = SITE "P126" LEVEL 1;
+COMP "swdio_in" LOCATE = SITE "P98" LEVEL 1;
+TIMEGRP CLKPLL_GROUP = BEL "already_start_glitch_2" BEL
+        "already_read_baudrate" BEL "status_swd" BEL "width_sig_buff" BEL
+        "mode_i_o" BEL "first_flag_swd" BEL "buff_swdio" BEL
+        "counter_second_glitch_0" BEL "counter_second_glitch_1" BEL
+        "counter_second_glitch_2" BEL "counter_second_glitch_3" BEL
+        "counter_second_glitch_4" BEL "counter_second_glitch_5" BEL
+        "counter_second_glitch_6" BEL "counter_second_glitch_7" BEL
+        "counter_second_glitch_8" BEL "counter_second_glitch_9" BEL
+        "counter_second_glitch_10" BEL "counter_second_glitch_11" BEL
+        "counter_second_glitch_12" BEL "counter_zero_0" BEL "counter_zero_1"
+        BEL "counter_zero_2" BEL "counter_zero_3" BEL "counter_zero_4" BEL
+        "counter_zero_5" BEL "counter_zero_6" BEL "counter_zero_7" BEL
+        "counter_zero_8" BEL "counter_zero_9" BEL "counter_zero_10" BEL
+        "counter_zero_11" BEL "counter_zero_12" BEL "counter_zero_13" BEL
+        "counter_zero_14" BEL "counter_zero_15" BEL "counter_zero_16" BEL
+        "counter_zero_17" BEL "counter_zero_18" BEL "counter_zero_19" BEL
+        "counter_zero_20" BEL "counter_zero_21" BEL "counter_zero_22" BEL
+        "counter_zero_23" BEL "counter_zero_24" BEL "counter_zero_25" BEL
+        "counter_zero_26" BEL "counter_zero_27" BEL "counter_zero_28" BEL
+        "counter_zero_29" BEL "counter_zero_30" BEL "counter_zero_31" BEL
+        "counterswd_0" BEL "counterswd_1" BEL "counterswd_2" BEL
+        "counterswd_3" BEL "find_glitch_command" BEL "glitch_2_start" BEL
+        "counter_shift_2_0" BEL "counter_shift_2_1" BEL "counter_shift_2_2"
+        BEL "counter_shift_2_3" BEL "counter_shift_2_4" BEL
+        "counter_shift_2_5" BEL "counter_shift_2_6" BEL "counter_shift_2_7"
+        BEL "counter_shift_2_8" BEL "counter_shift_2_9" BEL
+        "counter_shift_2_10" BEL "counter_shift_2_11" BEL "counter_shift_2_12"
+        BEL "counter_shift_2_13" BEL "counter_shift_2_14" BEL
+        "counter_shift_2_15" BEL "counter_shift_2_16" BEL "counter_shift_2_17"
+        BEL "counter_shift_2_18" BEL "counter_shift_2_19" BEL
+        "counter_shift_2_20" BEL "counter_shift_2_21" BEL "counter_shift_2_22"
+        BEL "counter_shift_2_23" BEL "counter_shift_2_24" BEL
+        "counter_shift_2_25" BEL "counter_shift_2_26" BEL "counter_shift_2_27"
+        BEL "counter_shift_2_28" BEL "counter_shift_2_29" BEL
+        "counter_shift_2_30" BEL "counter_shift_2_31" BEL
+        "counter_button_hash_0" BEL "counter_button_hash_1" BEL
+        "counter_button_hash_2" BEL "counter_button_hash_3" BEL
+        "counter_button_hash_4" BEL "counter_button_hash_5" BEL
+        "counter_button_hash_6" BEL "counter_button_hash_7" BEL
+        "counter_button_hash_8" BEL "counter_button_hash_9" BEL
+        "counter_button_hash_10" BEL "counter_button_hash_11" BEL
+        "counter_button_hash_12" BEL "counter_button_hash_13" BEL
+        "counter_button_hash_14" BEL "counter_button_hash_15" BEL
+        "counter_button_hash_16" BEL "counter_button_hash_17" BEL
+        "counter_button_hash_18" BEL "counter_button_hash_19" BEL
+        "counter_button_hash_20" BEL "counter_button_hash_21" BEL
+        "counter_button_hash_22" BEL "counter_button_hash_23" BEL
+        "counter_button_hash_24" BEL "counter_button_hash_25" BEL
+        "counter_button_hash_26" BEL "counter_button_hash_27" BEL
+        "counter_button_hash_28" BEL "counter_button_hash_29" BEL
+        "counter_button_hash_30" BEL "counter_button_hash_31" BEL
+        "shift_pos_0" BEL "shift_pos_1" BEL "shift_pos_21" BEL "shift_pos_3"
+        BEL "shift_pos_4" BEL "shift_pos_5" BEL "shift_pos_6" BEL
+        "shift_pos_7" BEL "shift_pos_8" BEL "shift_pos_9" BEL
+        "counter_shift_0" BEL "counter_shift_1" BEL "counter_0" BEL
+        "counter_1" BEL "counter_2" BEL "counter_3" BEL "counter_4" BEL
+        "counter_5" BEL "counter_6" BEL "counter_7" BEL "counter_8" BEL
+        "counter_9" BEL "counter_10" BEL "counter_11" BEL "counter_12" BEL
+        "counter_13" BEL "counter_14" BEL "counter_15" BEL "counter_16" BEL
+        "counter_17" BEL "counter_18" BEL "counter_19" BEL "counter_20" BEL
+        "counter_21" BEL "counter_22" BEL "counter_23" BEL "counter_24" BEL
+        "counter_25" BEL "counter_26" BEL "counter_27" BEL "counter_28" BEL
+        "counter_29" BEL "counter_30" BEL "counter_31" BEL
+        "parsing_bootloader_ack" BEL "buff_sclk" BEL "counter_array_0" BEL
+        "counter_array_1" BEL "counter_array_2" BEL "counter_array_3" BEL
+        "counter_array_4" BEL "counter_array_5" BEL "counter_array_6" BEL
+        "counter_array_7" BEL "counter_array_8" BEL "counter_array_9" BEL
+        "counter_array_10" BEL "counter_array_11" BEL "counter_array_12" BEL
+        "counter_array_13" BEL "counter_array_14" BEL "counter_array_15" BEL
+        "counter_array_16" BEL "counter_array_17" BEL "counter_array_18" BEL
+        "counter_array_19" BEL "counter_array_20" BEL "counter_array_21" BEL
+        "counter_array_22" BEL "counter_array_23" BEL "counter_array_24" BEL
+        "counter_array_25" BEL "counter_array_26" BEL "counter_array_27" BEL
+        "counter_array_28" BEL "counter_array_29" BEL "counter_array_30" BEL
+        "counter_array_31" BEL "buffer_9" BEL "buffer_8" BEL "buffer_7" BEL
+        "buffer_6" BEL "buffer_5" BEL "buffer_4" BEL "buffer_3" BEL "buffer_2"
+        BEL "buffer_1" BEL "buffer_0" BEL "reset_process_command" BEL
+        "bootloader_done_send" BEL "ready_to_synch" BEL "already_synch" BEL
+        "start_glitch_command" BEL "find_glitch_2_position" BEL "buff_power"
+        BEL "glitch_2_sucess" BEL "reset_timing_0" BEL
+        "counter_pulse_baudrate_0" BEL "counter_pulse_baudrate_1" BEL
+        "counter_pulse_baudrate_2" BEL "counter_pulse_baudrate_3" BEL
+        "counter_pulse_baudrate_4" BEL "counter_pulse_baudrate_5" BEL
+        "counter_pulse_baudrate_6" BEL "counter_pulse_baudrate_7" BEL
+        "counter_pulse_baudrate_8" BEL "counter_pulse_baudrate_9" BEL
+        "counter_pulse_baudrate_10" BEL "counter_pulse_baudrate_11" BEL
+        "counter_pulse_baudrate_12" BEL "counter_pulse_baudrate_13" BEL
+        "counter_pulse_baudrate_14" BEL "counter_pulse_baudrate_15" BEL
+        "counter_pulse_baudrate_16" BEL "counter_pulse_baudrate_17" BEL
+        "counter_pulse_baudrate_18" BEL "counter_pulse_baudrate_19" BEL
+        "counter_pulse_baudrate_20" BEL "counter_pulse_baudrate_21" BEL
+        "counter_pulse_baudrate_22" BEL "counter_pulse_baudrate_23" BEL
+        "counter_pulse_baudrate_24" BEL "counter_pulse_baudrate_25" BEL
+        "counter_pulse_baudrate_26" BEL "counter_pulse_baudrate_27" BEL
+        "counter_pulse_baudrate_28" BEL "counter_pulse_baudrate_29" BEL
+        "counter_pulse_baudrate_30" BEL "counter_pulse_baudrate_31" BEL
+        "counterUARTrxBootACK_0" BEL "counterUARTrxBootACK_1" BEL
+        "counterUARTrxBootACK_2" BEL "counterUARTrxBootACK_3" BEL
+        "counterUARTrxBootACK_4" BEL "counterUARTrxBootACK_5" BEL
+        "counterUARTrxBootACK_6" BEL "counterUARTrxBootACK_7" BEL
+        "counterUARTrxBootACK_8" BEL "counterUARTrxBootACK_9" BEL
+        "counterUARTrxBootACK_10" BEL "counter_rx_boot_cek_0" BEL
+        "counter_rx_boot_cek_1" BEL "counter_rx_boot_cek_2" BEL
+        "counter_rx_boot_cek_3" BEL "REPEAT_SEND_0" BEL "REPEAT_SEND_1" BEL
+        "REPEAT_SEND_2" BEL "REPEAT_SEND_3" BEL "REPEAT_SEND_4" BEL
+        "REPEAT_SEND_5" BEL "REPEAT_SEND_6" BEL "REPEAT_SEND_7" BEL
+        "REPEAT_SEND_8" BEL "PULSE_SIGNAL_RECEIVE_0" BEL
+        "PULSE_SIGNAL_RECEIVE_1" BEL "PULSE_SIGNAL_RECEIVE_2" BEL
+        "PULSE_SIGNAL_RECEIVE_3" BEL "PULSE_SIGNAL_RECEIVE_4" BEL
+        "PULSE_SIGNAL_RECEIVE_5" BEL "PULSE_SIGNAL_RECEIVE_6" BEL
+        "PULSE_SIGNAL_RECEIVE_7" BEL "PULSE_SIGNAL_RECEIVE_8" BEL
+        "PULSE_SIGNAL_RECEIVE_9" BEL "status_glitch_1" BEL "counter_waiting_0"
+        BEL "counter_waiting_1" BEL "counter_waiting_2" BEL
+        "counter_waiting_3" BEL "counter_waiting_4" BEL "counter_waiting_5"
+        BEL "counter_waiting_6" BEL "counter_waiting_7" BEL
+        "counter_waiting_8" BEL "counter_waiting_9" BEL "counter_waiting_10"
+        BEL "counter_waiting_11" BEL "counter_waiting_12" BEL
+        "counter_waiting_13" BEL "counter_waiting_14" BEL "counter_waiting_15"
+        BEL "counter_waiting_16" BEL "counter_waiting_17" BEL
+        "counter_waiting_18" BEL "counter_waiting_19" BEL "counter_waiting_20"
+        BEL "counter_waiting_21" BEL "counter_waiting_22" BEL
+        "counter_waiting_23" BEL "counter_waiting_24" BEL "dont_glitch" BEL
+        "counterUARTSendData_0" BEL "counterUARTSendData_1" BEL
+        "counterUARTSendData_2" BEL "counterUARTSendData_3" BEL
+        "counterUARTSendData_4" BEL "counterUARTSendData_5" BEL
+        "counterUARTSendData_6" BEL "counterUARTSendData_7" BEL
+        "counterUARTSendData_8" BEL "counterUARTSendData_9" BEL
+        "counterUARTSendData_10" BEL "counterUARTSendData_11" BEL
+        "counterUARTSendData_12" BEL "counterUARTSendData_13" BEL
+        "counterUARTSendData_14" BEL "counterUARTSendData_15" BEL
+        "counterUARTSendData_16" BEL "counterUARTSendData_17" BEL
+        "counterUARTSendData_18" BEL "counterUARTSendData_19" BEL
+        "counterUARTSendData_20" BEL "counterUARTSendData_21" BEL
+        "counterUARTSendData_22" BEL "counterUARTSendData_23" BEL
+        "counterUARTSendData_24" BEL "counterUARTSendData_25" BEL
+        "counterUARTSendData_26" BEL "counterUARTSendData_27" BEL
+        "counterUARTSendData_28" BEL "counterUARTSendData_29" BEL
+        "counterUARTSendData_30" BEL "counterUARTSendData_31" BEL
+        "counter_one_0" BEL "counter_one_1" BEL "counter_one_2" BEL
+        "counter_one_3" BEL "counter_one_4" BEL "counter_one_5" BEL
+        "counter_one_6" BEL "counter_one_7" BEL "counter_one_8" BEL
+        "counter_one_9" BEL "counter_one_10" BEL "counter_one_11" BEL
+        "counter_one_12" BEL "counter_one_13" BEL "counter_one_14" BEL
+        "counter_one_15" BEL "counter_one_16" BEL "counter_one_17" BEL
+        "counter_one_18" BEL "counter_one_19" BEL "counter_one_20" BEL
+        "counter_one_21" BEL "counter_one_22" BEL "counter_one_23" BEL
+        "counter_one_24" BEL "counter_one_25" BEL "counter_one_26" BEL
+        "counter_one_27" BEL "counter_one_28" BEL "counter_one_29" BEL
+        "counter_one_30" BEL "counter_one_31" BEL "counterUART_Timeout_0" BEL
+        "counterUART_Timeout_1" BEL "counterUART_Timeout_2" BEL
+        "counterUART_Timeout_3" BEL "counterUART_Timeout_4" BEL
+        "counterUART_Timeout_5" BEL "counterUART_Timeout_6" BEL
+        "counterUART_Timeout_7" BEL "counterUART_Timeout_8" BEL
+        "counterUART_Timeout_9" BEL "counterUART_Timeout_10" BEL
+        "counterUART_Timeout_11" BEL "counterUART_Timeout_12" BEL
+        "counterUART_Timeout_13" BEL "counterUART_Timeout_14" BEL
+        "counterUART_Timeout_15" BEL "counterUART_Timeout_16" BEL
+        "counterUART_Timeout_17" BEL "counterUART_Timeout_18" BEL
+        "counterUART_Timeout_19" BEL "counterUART_Timeout_20" BEL
+        "counterUART_Timeout_21" BEL "counterUART_Timeout_22" BEL
+        "counterUART_Timeout_23" BEL "counterUART_Timeout_24" BEL
+        "counterUART_Timeout_25" BEL "counterUART_Timeout_26" BEL
+        "counterUART_Timeout_27" BEL "counterUART_Timeout_28" BEL
+        "counterUARTtxBootACK_0" BEL "counterUARTtxBootACK_1" BEL
+        "counterUARTtxBootACK_2" BEL "counterUARTtxBootACK_3" BEL
+        "counterUARTtxBootACK_4" BEL "counterUARTtxBootACK_5" BEL
+        "counterUARTtxBootACK_6" BEL "counterUARTtxBootACK_7" BEL
+        "counterUARTtxBootACK_8" BEL "counterUARTtxBootACK_9" BEL
+        "counterUARTtxBootACK_10" BEL "mode_UART_0" BEL "mode_UART_1" BEL
+        "mode_UART_2" BEL "mode_UART_3" BEL "mode_UART_4" BEL
+        "status_button_hash" BEL "counter_tx_boot_cek_0" BEL
+        "counter_tx_boot_cek_1" BEL "counter_tx_boot_cek_2" BEL
+        "counter_tx_boot_cek_3" BEL "buffer_read_boot_ack_8" BEL
+        "buffer_read_boot_ack_7" BEL "buffer_read_boot_ack_6" BEL
+        "buffer_read_boot_ack_5" BEL "buffer_read_boot_ack_4" BEL
+        "buffer_read_boot_ack_3" BEL "buffer_read_boot_ack_2" BEL
+        "buffer_read_boot_ack_1" BEL "counterButton_0" BEL "counterButton_1"
+        BEL "counterButton_2" BEL "counterButton_3" BEL "counterButton_4" BEL
+        "counterButton_5" BEL "counterButton_6" BEL "counterButton_7" BEL
+        "counterButton_8" BEL "counterButton_9" BEL "counterButton_10" BEL
+        "counterButton_11" BEL "counterButton_12" BEL "counterButton_13" BEL
+        "counterButton_14" BEL "counterButton_15" BEL "counterButton_16" BEL
+        "counterButton_17" BEL "counterButton_18" BEL "counterButton_19" BEL
+        "counterButton_20" BEL "counterButton_21" BEL "counterButton_22" BEL
+        "counterButton_23" BEL "counterButton_24" BEL "counterButton_25" BEL
+        "counterButton_26" BEL "counterButton_27" BEL "counterButton_28" BEL
+        "counterButton_29" BEL "counterButton_30" BEL "counterButton_31" BEL
+        "counterDrop_0" BEL "counterDrop_1" BEL "counterDrop_2" BEL
+        "counterDrop_3" BEL "counterDrop_4" BEL "counterDrop_5" BEL
+        "counterDrop_6" BEL "counterDrop_7" BEL "counterDrop_8" BEL
+        "counterDrop_9" BEL "counterDrop_10" BEL "counterDrop_11" BEL
+        "counterDrop_12" BEL "counterDrop_13" BEL "counterDrop_14" BEL
+        "counterDrop_15" BEL "counterDrop_16" BEL "counterDrop_17" BEL
+        "counterDrop_18" BEL "counterDrop_19" BEL "counterDrop_20" BEL
+        "counterDrop_21" BEL "countersclk_0" BEL "countersclk_1" BEL
+        "countersclk_2" BEL "countersclk_3" BEL "countersclk_4" BEL
+        "countersclk_5" BEL "countersclk_6" BEL "countersclk_7" BEL
+        "countersclk_8" BEL "countersclk_9" BEL "countersclk_10" BEL
+        "countersclk_11" BEL "countersclk_12" BEL "countersclk_13" BEL
+        "countersclk_14" BEL "countersclk_15" BEL "countersclk_16" BEL
+        "countersclk_17" BEL "countersclk_18" BEL "countersclk_19" BEL
+        "countersclk_20" BEL "countersclk_21" BEL "countersclk_22" BEL
+        "countersclk_23" BEL "countersclk_24" BEL "countersclk_25" BEL
+        "countersclk_26" BEL "countersclk_27" BEL "countersclk_28" BEL
+        "countersclk_29" BEL "countersclk_30" BEL "countersclk_31" BEL
+        "counterGotoDFU_0" BEL "counterGotoDFU_1" BEL "counterGotoDFU_2" BEL
+        "counterGotoDFU_3" BEL "counterGotoDFU_4" BEL "counterGotoDFU_5" BEL
+        "counterGotoDFU_6" BEL "counterGotoDFU_7" BEL "counterGotoDFU_8" BEL
+        "counterGotoDFU_9" BEL "counterGotoDFU_10" BEL "counterGotoDFU_11" BEL
+        "counterGotoDFU_12" BEL "counterGotoDFU_13" BEL "counterGotoDFU_14"
+        BEL "counterGotoDFU_15" BEL "counterGotoDFU_16" BEL
+        "counterGotoDFU_17" BEL "counterGotoDFU_18" BEL "counterGotoDFU_19"
+        BEL "counterGotoDFU_20" BEL "counterGotoDFU_21" BEL
+        "counterGotoDFU_22" BEL "counterGotoDFU_23" BEL "counterGotoDFU_24"
+        BEL "counterGotoDFU_25" BEL "counterGotoDFU_26" BEL
+        "counterGotoDFU_27" BEL "counterGotoDFU_28" BEL "counter_read_hash_0"
+        BEL "counter_read_hash_1" BEL "counter_read_hash_2" BEL
+        "counter_read_hash_3" BEL "shift_pos_2_0" BEL "shift_pos_2_1" BEL
+        "shift_pos_2_2" BEL "shift_pos_2_3" BEL "shift_pos_2_4" BEL
+        "shift_pos_2_5" BEL "shift_pos_2_6" BEL "shift_pos_2_7" BEL
+        "shift_pos_2_8" BEL "buff_glitch_2" BEL "buff_status_bootloader" BEL
+        "buff_glitch" BEL "restart_glitch_process" BEL "buff_command_tx_C" BEL
+        "buff_command_tx_P" BEL "status_glitch_1_1" BEL
+        "start_glitch_command_1" BEL "mode_UART_2_1" BEL
+        "bootloader_done_send_1" BEL "bootloader_done_send_2" BEL
+        "mode_UART_1_1" BEL "status_glitch_1_2" BEL "bootloader_done_send_3"
+        BEL "mode_UART_3_1" BEL "start_glitch_command_2" BEL "mode_UART_4_1";
+TIMEGRP clk_pll = BEL "already_start_glitch_2" BEL "already_read_baudrate" BEL
+        "status_swd" BEL "width_sig_buff" BEL "mode_i_o" BEL "first_flag_swd"
+        BEL "buff_swdio" BEL "counter_second_glitch_0" BEL
+        "counter_second_glitch_1" BEL "counter_second_glitch_2" BEL
+        "counter_second_glitch_3" BEL "counter_second_glitch_4" BEL
+        "counter_second_glitch_5" BEL "counter_second_glitch_6" BEL
+        "counter_second_glitch_7" BEL "counter_second_glitch_8" BEL
+        "counter_second_glitch_9" BEL "counter_second_glitch_10" BEL
+        "counter_second_glitch_11" BEL "counter_second_glitch_12" BEL
+        "counter_zero_0" BEL "counter_zero_1" BEL "counter_zero_2" BEL
+        "counter_zero_3" BEL "counter_zero_4" BEL "counter_zero_5" BEL
+        "counter_zero_6" BEL "counter_zero_7" BEL "counter_zero_8" BEL
+        "counter_zero_9" BEL "counter_zero_10" BEL "counter_zero_11" BEL
+        "counter_zero_12" BEL "counter_zero_13" BEL "counter_zero_14" BEL
+        "counter_zero_15" BEL "counter_zero_16" BEL "counter_zero_17" BEL
+        "counter_zero_18" BEL "counter_zero_19" BEL "counter_zero_20" BEL
+        "counter_zero_21" BEL "counter_zero_22" BEL "counter_zero_23" BEL
+        "counter_zero_24" BEL "counter_zero_25" BEL "counter_zero_26" BEL
+        "counter_zero_27" BEL "counter_zero_28" BEL "counter_zero_29" BEL
+        "counter_zero_30" BEL "counter_zero_31" BEL "counterswd_0" BEL
+        "counterswd_1" BEL "counterswd_2" BEL "counterswd_3" BEL
+        "find_glitch_command" BEL "glitch_2_start" BEL "counter_shift_2_0" BEL
+        "counter_shift_2_1" BEL "counter_shift_2_2" BEL "counter_shift_2_3"
+        BEL "counter_shift_2_4" BEL "counter_shift_2_5" BEL
+        "counter_shift_2_6" BEL "counter_shift_2_7" BEL "counter_shift_2_8"
+        BEL "counter_shift_2_9" BEL "counter_shift_2_10" BEL
+        "counter_shift_2_11" BEL "counter_shift_2_12" BEL "counter_shift_2_13"
+        BEL "counter_shift_2_14" BEL "counter_shift_2_15" BEL
+        "counter_shift_2_16" BEL "counter_shift_2_17" BEL "counter_shift_2_18"
+        BEL "counter_shift_2_19" BEL "counter_shift_2_20" BEL
+        "counter_shift_2_21" BEL "counter_shift_2_22" BEL "counter_shift_2_23"
+        BEL "counter_shift_2_24" BEL "counter_shift_2_25" BEL
+        "counter_shift_2_26" BEL "counter_shift_2_27" BEL "counter_shift_2_28"
+        BEL "counter_shift_2_29" BEL "counter_shift_2_30" BEL
+        "counter_shift_2_31" BEL "counter_button_hash_0" BEL
+        "counter_button_hash_1" BEL "counter_button_hash_2" BEL
+        "counter_button_hash_3" BEL "counter_button_hash_4" BEL
+        "counter_button_hash_5" BEL "counter_button_hash_6" BEL
+        "counter_button_hash_7" BEL "counter_button_hash_8" BEL
+        "counter_button_hash_9" BEL "counter_button_hash_10" BEL
+        "counter_button_hash_11" BEL "counter_button_hash_12" BEL
+        "counter_button_hash_13" BEL "counter_button_hash_14" BEL
+        "counter_button_hash_15" BEL "counter_button_hash_16" BEL
+        "counter_button_hash_17" BEL "counter_button_hash_18" BEL
+        "counter_button_hash_19" BEL "counter_button_hash_20" BEL
+        "counter_button_hash_21" BEL "counter_button_hash_22" BEL
+        "counter_button_hash_23" BEL "counter_button_hash_24" BEL
+        "counter_button_hash_25" BEL "counter_button_hash_26" BEL
+        "counter_button_hash_27" BEL "counter_button_hash_28" BEL
+        "counter_button_hash_29" BEL "counter_button_hash_30" BEL
+        "counter_button_hash_31" BEL "shift_pos_0" BEL "shift_pos_1" BEL
+        "shift_pos_21" BEL "shift_pos_3" BEL "shift_pos_4" BEL "shift_pos_5"
+        BEL "shift_pos_6" BEL "shift_pos_7" BEL "shift_pos_8" BEL
+        "shift_pos_9" BEL "counter_shift_0" BEL "counter_shift_1" BEL
+        "counter_0" BEL "counter_1" BEL "counter_2" BEL "counter_3" BEL
+        "counter_4" BEL "counter_5" BEL "counter_6" BEL "counter_7" BEL
+        "counter_8" BEL "counter_9" BEL "counter_10" BEL "counter_11" BEL
+        "counter_12" BEL "counter_13" BEL "counter_14" BEL "counter_15" BEL
+        "counter_16" BEL "counter_17" BEL "counter_18" BEL "counter_19" BEL
+        "counter_20" BEL "counter_21" BEL "counter_22" BEL "counter_23" BEL
+        "counter_24" BEL "counter_25" BEL "counter_26" BEL "counter_27" BEL
+        "counter_28" BEL "counter_29" BEL "counter_30" BEL "counter_31" BEL
+        "parsing_bootloader_ack" BEL "buff_sclk" BEL "counter_array_0" BEL
+        "counter_array_1" BEL "counter_array_2" BEL "counter_array_3" BEL
+        "counter_array_4" BEL "counter_array_5" BEL "counter_array_6" BEL
+        "counter_array_7" BEL "counter_array_8" BEL "counter_array_9" BEL
+        "counter_array_10" BEL "counter_array_11" BEL "counter_array_12" BEL
+        "counter_array_13" BEL "counter_array_14" BEL "counter_array_15" BEL
+        "counter_array_16" BEL "counter_array_17" BEL "counter_array_18" BEL
+        "counter_array_19" BEL "counter_array_20" BEL "counter_array_21" BEL
+        "counter_array_22" BEL "counter_array_23" BEL "counter_array_24" BEL
+        "counter_array_25" BEL "counter_array_26" BEL "counter_array_27" BEL
+        "counter_array_28" BEL "counter_array_29" BEL "counter_array_30" BEL
+        "counter_array_31" BEL "buffer_9" BEL "buffer_8" BEL "buffer_7" BEL
+        "buffer_6" BEL "buffer_5" BEL "buffer_4" BEL "buffer_3" BEL "buffer_2"
+        BEL "buffer_1" BEL "buffer_0" BEL "reset_process_command" BEL
+        "bootloader_done_send" BEL "ready_to_synch" BEL "already_synch" BEL
+        "start_glitch_command" BEL "find_glitch_2_position" BEL "buff_power"
+        BEL "glitch_2_sucess" BEL "reset_timing_0" BEL
+        "counter_pulse_baudrate_0" BEL "counter_pulse_baudrate_1" BEL
+        "counter_pulse_baudrate_2" BEL "counter_pulse_baudrate_3" BEL
+        "counter_pulse_baudrate_4" BEL "counter_pulse_baudrate_5" BEL
+        "counter_pulse_baudrate_6" BEL "counter_pulse_baudrate_7" BEL
+        "counter_pulse_baudrate_8" BEL "counter_pulse_baudrate_9" BEL
+        "counter_pulse_baudrate_10" BEL "counter_pulse_baudrate_11" BEL
+        "counter_pulse_baudrate_12" BEL "counter_pulse_baudrate_13" BEL
+        "counter_pulse_baudrate_14" BEL "counter_pulse_baudrate_15" BEL
+        "counter_pulse_baudrate_16" BEL "counter_pulse_baudrate_17" BEL
+        "counter_pulse_baudrate_18" BEL "counter_pulse_baudrate_19" BEL
+        "counter_pulse_baudrate_20" BEL "counter_pulse_baudrate_21" BEL
+        "counter_pulse_baudrate_22" BEL "counter_pulse_baudrate_23" BEL
+        "counter_pulse_baudrate_24" BEL "counter_pulse_baudrate_25" BEL
+        "counter_pulse_baudrate_26" BEL "counter_pulse_baudrate_27" BEL
+        "counter_pulse_baudrate_28" BEL "counter_pulse_baudrate_29" BEL
+        "counter_pulse_baudrate_30" BEL "counter_pulse_baudrate_31" BEL
+        "counterUARTrxBootACK_0" BEL "counterUARTrxBootACK_1" BEL
+        "counterUARTrxBootACK_2" BEL "counterUARTrxBootACK_3" BEL
+        "counterUARTrxBootACK_4" BEL "counterUARTrxBootACK_5" BEL
+        "counterUARTrxBootACK_6" BEL "counterUARTrxBootACK_7" BEL
+        "counterUARTrxBootACK_8" BEL "counterUARTrxBootACK_9" BEL
+        "counterUARTrxBootACK_10" BEL "counter_rx_boot_cek_0" BEL
+        "counter_rx_boot_cek_1" BEL "counter_rx_boot_cek_2" BEL
+        "counter_rx_boot_cek_3" BEL "REPEAT_SEND_0" BEL "REPEAT_SEND_1" BEL
+        "REPEAT_SEND_2" BEL "REPEAT_SEND_3" BEL "REPEAT_SEND_4" BEL
+        "REPEAT_SEND_5" BEL "REPEAT_SEND_6" BEL "REPEAT_SEND_7" BEL
+        "REPEAT_SEND_8" BEL "PULSE_SIGNAL_RECEIVE_0" BEL
+        "PULSE_SIGNAL_RECEIVE_1" BEL "PULSE_SIGNAL_RECEIVE_2" BEL
+        "PULSE_SIGNAL_RECEIVE_3" BEL "PULSE_SIGNAL_RECEIVE_4" BEL
+        "PULSE_SIGNAL_RECEIVE_5" BEL "PULSE_SIGNAL_RECEIVE_6" BEL
+        "PULSE_SIGNAL_RECEIVE_7" BEL "PULSE_SIGNAL_RECEIVE_8" BEL
+        "PULSE_SIGNAL_RECEIVE_9" BEL "status_glitch_1" BEL "counter_waiting_0"
+        BEL "counter_waiting_1" BEL "counter_waiting_2" BEL
+        "counter_waiting_3" BEL "counter_waiting_4" BEL "counter_waiting_5"
+        BEL "counter_waiting_6" BEL "counter_waiting_7" BEL
+        "counter_waiting_8" BEL "counter_waiting_9" BEL "counter_waiting_10"
+        BEL "counter_waiting_11" BEL "counter_waiting_12" BEL
+        "counter_waiting_13" BEL "counter_waiting_14" BEL "counter_waiting_15"
+        BEL "counter_waiting_16" BEL "counter_waiting_17" BEL
+        "counter_waiting_18" BEL "counter_waiting_19" BEL "counter_waiting_20"
+        BEL "counter_waiting_21" BEL "counter_waiting_22" BEL
+        "counter_waiting_23" BEL "counter_waiting_24" BEL "dont_glitch" BEL
+        "counterUARTSendData_0" BEL "counterUARTSendData_1" BEL
+        "counterUARTSendData_2" BEL "counterUARTSendData_3" BEL
+        "counterUARTSendData_4" BEL "counterUARTSendData_5" BEL
+        "counterUARTSendData_6" BEL "counterUARTSendData_7" BEL
+        "counterUARTSendData_8" BEL "counterUARTSendData_9" BEL
+        "counterUARTSendData_10" BEL "counterUARTSendData_11" BEL
+        "counterUARTSendData_12" BEL "counterUARTSendData_13" BEL
+        "counterUARTSendData_14" BEL "counterUARTSendData_15" BEL
+        "counterUARTSendData_16" BEL "counterUARTSendData_17" BEL
+        "counterUARTSendData_18" BEL "counterUARTSendData_19" BEL
+        "counterUARTSendData_20" BEL "counterUARTSendData_21" BEL
+        "counterUARTSendData_22" BEL "counterUARTSendData_23" BEL
+        "counterUARTSendData_24" BEL "counterUARTSendData_25" BEL
+        "counterUARTSendData_26" BEL "counterUARTSendData_27" BEL
+        "counterUARTSendData_28" BEL "counterUARTSendData_29" BEL
+        "counterUARTSendData_30" BEL "counterUARTSendData_31" BEL
+        "counter_one_0" BEL "counter_one_1" BEL "counter_one_2" BEL
+        "counter_one_3" BEL "counter_one_4" BEL "counter_one_5" BEL
+        "counter_one_6" BEL "counter_one_7" BEL "counter_one_8" BEL
+        "counter_one_9" BEL "counter_one_10" BEL "counter_one_11" BEL
+        "counter_one_12" BEL "counter_one_13" BEL "counter_one_14" BEL
+        "counter_one_15" BEL "counter_one_16" BEL "counter_one_17" BEL
+        "counter_one_18" BEL "counter_one_19" BEL "counter_one_20" BEL
+        "counter_one_21" BEL "counter_one_22" BEL "counter_one_23" BEL
+        "counter_one_24" BEL "counter_one_25" BEL "counter_one_26" BEL
+        "counter_one_27" BEL "counter_one_28" BEL "counter_one_29" BEL
+        "counter_one_30" BEL "counter_one_31" BEL "counterUART_Timeout_0" BEL
+        "counterUART_Timeout_1" BEL "counterUART_Timeout_2" BEL
+        "counterUART_Timeout_3" BEL "counterUART_Timeout_4" BEL
+        "counterUART_Timeout_5" BEL "counterUART_Timeout_6" BEL
+        "counterUART_Timeout_7" BEL "counterUART_Timeout_8" BEL
+        "counterUART_Timeout_9" BEL "counterUART_Timeout_10" BEL
+        "counterUART_Timeout_11" BEL "counterUART_Timeout_12" BEL
+        "counterUART_Timeout_13" BEL "counterUART_Timeout_14" BEL
+        "counterUART_Timeout_15" BEL "counterUART_Timeout_16" BEL
+        "counterUART_Timeout_17" BEL "counterUART_Timeout_18" BEL
+        "counterUART_Timeout_19" BEL "counterUART_Timeout_20" BEL
+        "counterUART_Timeout_21" BEL "counterUART_Timeout_22" BEL
+        "counterUART_Timeout_23" BEL "counterUART_Timeout_24" BEL
+        "counterUART_Timeout_25" BEL "counterUART_Timeout_26" BEL
+        "counterUART_Timeout_27" BEL "counterUART_Timeout_28" BEL
+        "counterUARTtxBootACK_0" BEL "counterUARTtxBootACK_1" BEL
+        "counterUARTtxBootACK_2" BEL "counterUARTtxBootACK_3" BEL
+        "counterUARTtxBootACK_4" BEL "counterUARTtxBootACK_5" BEL
+        "counterUARTtxBootACK_6" BEL "counterUARTtxBootACK_7" BEL
+        "counterUARTtxBootACK_8" BEL "counterUARTtxBootACK_9" BEL
+        "counterUARTtxBootACK_10" BEL "mode_UART_0" BEL "mode_UART_1" BEL
+        "mode_UART_2" BEL "mode_UART_3" BEL "mode_UART_4" BEL
+        "status_button_hash" BEL "counter_tx_boot_cek_0" BEL
+        "counter_tx_boot_cek_1" BEL "counter_tx_boot_cek_2" BEL
+        "counter_tx_boot_cek_3" BEL "buffer_read_boot_ack_8" BEL
+        "buffer_read_boot_ack_7" BEL "buffer_read_boot_ack_6" BEL
+        "buffer_read_boot_ack_5" BEL "buffer_read_boot_ack_4" BEL
+        "buffer_read_boot_ack_3" BEL "buffer_read_boot_ack_2" BEL
+        "buffer_read_boot_ack_1" BEL "counterButton_0" BEL "counterButton_1"
+        BEL "counterButton_2" BEL "counterButton_3" BEL "counterButton_4" BEL
+        "counterButton_5" BEL "counterButton_6" BEL "counterButton_7" BEL
+        "counterButton_8" BEL "counterButton_9" BEL "counterButton_10" BEL
+        "counterButton_11" BEL "counterButton_12" BEL "counterButton_13" BEL
+        "counterButton_14" BEL "counterButton_15" BEL "counterButton_16" BEL
+        "counterButton_17" BEL "counterButton_18" BEL "counterButton_19" BEL
+        "counterButton_20" BEL "counterButton_21" BEL "counterButton_22" BEL
+        "counterButton_23" BEL "counterButton_24" BEL "counterButton_25" BEL
+        "counterButton_26" BEL "counterButton_27" BEL "counterButton_28" BEL
+        "counterButton_29" BEL "counterButton_30" BEL "counterButton_31" BEL
+        "counterDrop_0" BEL "counterDrop_1" BEL "counterDrop_2" BEL
+        "counterDrop_3" BEL "counterDrop_4" BEL "counterDrop_5" BEL
+        "counterDrop_6" BEL "counterDrop_7" BEL "counterDrop_8" BEL
+        "counterDrop_9" BEL "counterDrop_10" BEL "counterDrop_11" BEL
+        "counterDrop_12" BEL "counterDrop_13" BEL "counterDrop_14" BEL
+        "counterDrop_15" BEL "counterDrop_16" BEL "counterDrop_17" BEL
+        "counterDrop_18" BEL "counterDrop_19" BEL "counterDrop_20" BEL
+        "counterDrop_21" BEL "countersclk_0" BEL "countersclk_1" BEL
+        "countersclk_2" BEL "countersclk_3" BEL "countersclk_4" BEL
+        "countersclk_5" BEL "countersclk_6" BEL "countersclk_7" BEL
+        "countersclk_8" BEL "countersclk_9" BEL "countersclk_10" BEL
+        "countersclk_11" BEL "countersclk_12" BEL "countersclk_13" BEL
+        "countersclk_14" BEL "countersclk_15" BEL "countersclk_16" BEL
+        "countersclk_17" BEL "countersclk_18" BEL "countersclk_19" BEL
+        "countersclk_20" BEL "countersclk_21" BEL "countersclk_22" BEL
+        "countersclk_23" BEL "countersclk_24" BEL "countersclk_25" BEL
+        "countersclk_26" BEL "countersclk_27" BEL "countersclk_28" BEL
+        "countersclk_29" BEL "countersclk_30" BEL "countersclk_31" BEL
+        "counterGotoDFU_0" BEL "counterGotoDFU_1" BEL "counterGotoDFU_2" BEL
+        "counterGotoDFU_3" BEL "counterGotoDFU_4" BEL "counterGotoDFU_5" BEL
+        "counterGotoDFU_6" BEL "counterGotoDFU_7" BEL "counterGotoDFU_8" BEL
+        "counterGotoDFU_9" BEL "counterGotoDFU_10" BEL "counterGotoDFU_11" BEL
+        "counterGotoDFU_12" BEL "counterGotoDFU_13" BEL "counterGotoDFU_14"
+        BEL "counterGotoDFU_15" BEL "counterGotoDFU_16" BEL
+        "counterGotoDFU_17" BEL "counterGotoDFU_18" BEL "counterGotoDFU_19"
+        BEL "counterGotoDFU_20" BEL "counterGotoDFU_21" BEL
+        "counterGotoDFU_22" BEL "counterGotoDFU_23" BEL "counterGotoDFU_24"
+        BEL "counterGotoDFU_25" BEL "counterGotoDFU_26" BEL
+        "counterGotoDFU_27" BEL "counterGotoDFU_28" BEL "counter_read_hash_0"
+        BEL "counter_read_hash_1" BEL "counter_read_hash_2" BEL
+        "counter_read_hash_3" BEL "shift_pos_2_0" BEL "shift_pos_2_1" BEL
+        "shift_pos_2_2" BEL "shift_pos_2_3" BEL "shift_pos_2_4" BEL
+        "shift_pos_2_5" BEL "shift_pos_2_6" BEL "shift_pos_2_7" BEL
+        "shift_pos_2_8" BEL "buff_glitch_2" BEL "buff_status_bootloader" BEL
+        "buff_glitch" BEL "restart_glitch_process" BEL "buff_command_tx_C" BEL
+        "buff_command_tx_P" BEL "status_glitch_1_1" BEL
+        "start_glitch_command_1" BEL "mode_UART_2_1" BEL
+        "bootloader_done_send_1" BEL "bootloader_done_send_2" BEL
+        "mode_UART_1_1" BEL "status_glitch_1_2" BEL "bootloader_done_send_3"
+        BEL "mode_UART_3_1" BEL "start_glitch_command_2" BEL "mode_UART_4_1";
+PIN SP6_BUFIO2_INSERT_PLL1_ML_BUFIO2_0_pins<0> = BEL
+        "SP6_BUFIO2_INSERT_PLL1_ML_BUFIO2_0" PINNAME DIVCLK;
+PIN pll_adv_inst_pins<2> = BEL "pll_adv_inst" PINNAME CLKIN1;
+TIMEGRP CLKIN_GROUP = PIN "SP6_BUFIO2_INSERT_PLL1_ML_BUFIO2_0_pins<0>" PIN
+        "pll_adv_inst_pins<2>";
+TS_CLKPLL_GROUP = PERIOD TIMEGRP "clk_pll" 7.8125 ns HIGH 50 ns;
+SCHEMATIC END;
+
